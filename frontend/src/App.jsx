@@ -5,6 +5,8 @@ import GroupList from './components/GroupList';
 import MessageFeed from './components/MessageFeed';
 import AdminPanel from './components/AdminPanel';
 
+import Gallery from './components/Gallery';
+
 export default function App() {
   /* ── State ───────────────────────────────────────────────── */
   const [groups, setGroups] = useState([]);
@@ -15,6 +17,7 @@ export default function App() {
   const [loadingMessages, setLoadingMessages] = useState(false);
   const [error, setError] = useState(null);
   const [adminOpen, setAdminOpen] = useState(false);
+  const [galleryOpen, setGalleryOpen] = useState(false);
 
   /* ── Load groups directly on mount or tab change ─────────── */
   const loadGroupsList = useCallback(async () => {
@@ -114,6 +117,7 @@ export default function App() {
       <aside className="sidebar">
         <Header
           onOpenAdmin={() => setAdminOpen(true)}
+          onOpenGallery={() => setGalleryOpen(true)}
         />
 
         <GroupList
@@ -133,15 +137,35 @@ export default function App() {
           </div>
         )}
 
-        <MessageFeed
-          messages={messages}
-          groupName={selectedGroup ? selectedGroup.name || selectedGroup.title || '' : ''}
-          chatId={selectedGroup ? selectedGroup.id : ''}
-          groupInfo={selectedGroup}
-          loading={loadingMessages}
-          onLoadMore={handleLoadMore}
-          hasMore={hasMore}
-        />
+        {galleryOpen ? (
+          <div style={{ padding: '20px' }}>
+            <button 
+              onClick={() => setGalleryOpen(false)}
+              style={{
+                background: '#333',
+                color: '#fff',
+                border: 'none',
+                padding: '8px 16px',
+                borderRadius: '8px',
+                cursor: 'pointer',
+                marginBottom: '20px'
+              }}
+            >
+              ← Back to Groups
+            </button>
+            <Gallery />
+          </div>
+        ) : (
+          <MessageFeed
+            messages={messages}
+            groupName={selectedGroup ? selectedGroup.name || selectedGroup.title || '' : ''}
+            chatId={selectedGroup ? selectedGroup.id : ''}
+            groupInfo={selectedGroup}
+            loading={loadingMessages}
+            onLoadMore={handleLoadMore}
+            hasMore={hasMore}
+          />
+        )}
       </main>
     </div>
   );

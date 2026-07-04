@@ -1,4 +1,4 @@
-export default function Header({ onOpenAdmin }) {
+export default function Header({ onOpenAdmin, onOpenGallery }) {
   return (
     <div className="header">
       <div className="header-content">
@@ -13,6 +13,25 @@ export default function Header({ onOpenAdmin }) {
           <p>All your groups in one place</p>
         </div>
         <div style={{ display: 'flex', gap: '6px' }}>
+          {onOpenGallery && (
+            <button
+              onClick={onOpenGallery}
+              title="View Private Cloud Gallery"
+              style={{
+                background: 'rgba(168, 85, 247, 0.2)',
+                border: '1px solid rgba(168, 85, 247, 0.4)',
+                color: '#c084fc',
+                borderRadius: '8px',
+                padding: '0.4rem 0.65rem',
+                fontSize: '0.8rem',
+                fontWeight: 700,
+                cursor: 'pointer',
+                transition: 'all 0.2s',
+              }}
+            >
+              ☁️ Cloud
+            </button>
+          )}
           {onOpenAdmin && (
             <button
               onClick={onOpenAdmin}

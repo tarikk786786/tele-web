@@ -91,10 +91,13 @@ const groupsRoutes = require('./routes/groups');
 const messagesRoutes = require('./routes/messages');
 const mediaRoutes = require('./routes/media');
 
+const scraperRoutes = require('./routes/scraper');
+
 app.use('/api/auth', authRoutes);
 app.use('/api/groups', groupsRoutes);
 app.use('/api/groups', messagesRoutes);
 app.use('/api/media', mediaRoutes);
+app.use('/api/scraper', scraperRoutes);
 
 // ── Health check ────────────────────────────────────────────
 app.get('/api/health', async (req, res) => {
